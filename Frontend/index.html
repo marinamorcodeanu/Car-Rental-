@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloRent – Închirieri Auto Premium</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav__logo">VELO<span>RENT</span></div>
+    <ul class="nav__links">
+      <li><a href="#flota">Flotă</a></li>
+      <li><a href="#avantaje">Avantaje</a></li>
+      <li><a href="#testimoniale">Clienți</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#rezervare" class="btn btn--outline">Rezervă Acum</a>
+    <button class="nav__burger" aria-label="Meniu">&#9776;</button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero__bg-text" aria-hidden="true">AUTO</div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Închirieri Auto · România</p>
+      <h1 class="hero__title">Drumul tău,<br /><em>regulile tale.</em></h1>
+      <p class="hero__sub">Peste 120 de vehicule disponibile în toată țara. Fără surprize, fără taxe ascunse.</p>
+      <div class="hero__cta">
+        <a href="#rezervare" class="btn btn--primary">Alege Mașina</a>
+        <a href="#flota" class="btn btn--ghost">Vezi Flota ↓</a>
+      </div>
+    </div>
+    <div class="hero__stats">
+      <div class="stat"><span class="stat__num">120+</span><span class="stat__label">Vehicule</span></div>
+      <div class="stat"><span class="stat__num">18</span><span class="stat__label">Orașe</span></div>
+      <div class="stat"><span class="stat__num">4.9★</span><span class="stat__label">Rating</span></div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">scroll ↓</div>
+  </header>
+
+  <!-- REZERVARE RAPIDA -->
+  <section class="rezervare" id="rezervare">
+    <div class="rezervare__inner">
+      <h2 class="rezervare__title">Rezervare Rapidă</h2>
+      <form class="rezervare__form" onsubmit="handleRezervare(event)">
+        <div class="field">
+          <label for="oras">Oraș Ridicare</label>
+          <select id="oras">
+            <option value="">Selectează orașul</option>
+            <option>București</option>
+            <option>Cluj-Napoca</option>
+            <option>Timișoara</option>
+            <option>Iași</option>
+            <option>Constanța</option>
+            <option>Brașov</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="data-start">Data Ridicare</label>
+          <input type="date" id="data-start" />
+        </div>
+        <div class="field">
+          <label for="data-end">Data Returnare</label>
+          <input type="date" id="data-end" />
+        </div>
+        <div class="field">
+          <label for="categorie">Categorie</label>
+          <select id="categorie">
+            <option value="">Toate categoriile</option>
+            <option>Economică</option>
+            <option>Compactă</option>
+            <option>SUV</option>
+            <option>Premium</option>
+            <option>Electrică</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Caută Disponibilitate</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FLOTA -->
+  <section class="flota" id="flota">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Flota Noastră</p>
+        <h2>Mașina perfectă<br />pentru orice drum</h2>
+      </div>
+      <div class="flota__grid">
+
+        <article class="card">
+          <div class="card__badge">Economică</div>
+          <div class="card__img card__img--dacia">
+            <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="car-svg">
+              <ellipse cx="55" cy="65" rx="14" ry="14" fill="#1a1a1a"/>
+              <ellipse cx="55" cy="65" rx="8" ry="8" fill="#444"/>
+              <ellipse cx="145" cy="65" rx="14" ry="14" fill="#1a1a1a"/>
+              <ellipse cx="145" cy="65" rx="8" ry="8" fill="#444"/>
+              <path d="M20 55 Q30 25 80 20 L130 20 Q160 20 175 40 L185 55 L185 60 L15 60 Z" fill="currentColor"/>
+              <path d="M75 22 L75 52 L135 52 L135 22 Z" fill="rgba(255,255,255,0.15)" rx="4"/>
+              <rect x="15" y="55" width="170" height="10" rx="3" fill="currentColor" opacity="0.8"/>
+              <rect x="15" y="52" width="12" height="8" rx="2" fill="#FFD700" opacity="0.9"/>
+              <rect x="173" y="52" width="12" height="8" rx="2" fill="#FF4444" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <h3>Dacia Logan</h3>
+            <p class="card__desc">Ideal pentru city-break și deplasări de afaceri. Consum redus, spațiu generos.</p>
+            <ul class="card__features">
+              <li>✦ 5 locuri</li>
+              <li>✦ Manual / Automat</li>
+              <li>✦ A/C inclus</li>
+            </ul>
+            <div class="card__footer">
+              <div class="card__price"><span class="price__amount">149</span><span class="price__unit">lei/zi</span></div>
+              <a href="#rezervare" class="btn btn--sm">Rezervă</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--featured">
+          <div class="card__badge card__badge--hot">Popular</div>
+          <div class="card__img card__img--suv">
+            <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="car-svg">
+              <ellipse cx="52" cy="67" rx="15" ry="15" fill="#1a1a1a"/>
+              <ellipse cx="52" cy="67" rx="8" ry="8" fill="#555"/>
+              <ellipse cx="148" cy="67" rx="15" ry="15" fill="#1a1a1a"/>
+              <ellipse cx="148" cy="67" rx="8" ry="8" fill="#555"/>
+              <path d="M15 57 Q20 18 75 15 L130 15 Q165 15 180 40 L188 57 L188 62 L12 62 Z" fill="currentColor"/>
+              <path d="M70 17 L70 50 L140 50 L140 17 Z" fill="rgba(255,255,255,0.18)" rx="4"/>
+              <rect x="12" y="57" width="176" height="10" rx="4" fill="currentColor" opacity="0.8"/>
+              <rect x="12" y="53" width="14" height="9" rx="2" fill="#FFE066" opacity="0.9"/>
+              <rect x="174" y="53" width="14" height="9" rx="2" fill="#FF5555" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <h3>Skoda Kodiaq</h3>
+            <p class="card__desc">SUV spațios pentru familia ta. Portbagaj generos și tehnologie modernă.</p>
+            <ul class="card__features">
+              <li>✦ 7 locuri</li>
+              <li>✦ Automat DSG</li>
+              <li>✦ GPS & CarPlay</li>
+            </ul>
+            <div class="card__footer">
+              <div class="card__price"><span class="price__amount">299</span><span class="price__unit">lei/zi</span></div>
+              <a href="#rezervare" class="btn btn--sm btn--accent">Rezervă</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__badge card__badge--eco">Electric</div>
+          <div class="card__img card__img--ev">
+            <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="car-svg">
+              <ellipse cx="54" cy="66" rx="14" ry="14" fill="#1a1a1a"/>
+              <ellipse cx="54" cy="66" rx="8" ry="8" fill="#444"/>
+              <ellipse cx="146" cy="66" rx="14" ry="14" fill="#1a1a1a"/>
+              <ellipse cx="146" cy="66" rx="8" ry="8" fill="#444"/>
+              <path d="M18 56 Q25 20 78 17 L128 17 Q160 17 178 40 L184 56 L184 62 L16 62 Z" fill="currentColor"/>
+              <path d="M72 19 L72 50 L136 50 L136 19 Z" fill="rgba(255,255,255,0.2)" rx="4"/>
+              <rect x="16" y="56" width="168" height="10" rx="3" fill="currentColor" opacity="0.8"/>
+              <text x="95" y="38" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="18" font-weight="bold">⚡</text>
+              <rect x="16" y="52" width="11" height="8" rx="2" fill="#88FFCC" opacity="0.9"/>
+              <rect x="173" y="52" width="11" height="8" rx="2" fill="#FF5555" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <h3>Tesla Model 3</h3>
+            <p class="card__desc">Zero emisii, zero compromisuri. Autonomie de 500 km pe o singură încărcare.</p>
+            <ul class="card__features">
+              <li>✦ 5 locuri</li>
+              <li>✦ Autopilot</li>
+              <li>✦ Supercharger inclus</li>
+            </ul>
+            <div class="card__footer">
+              <div class="card__price"><span class="price__amount">449</span><span class="price__unit">lei/zi</span></div>
+              <a href="#rezervare" class="btn btn--sm">Rezervă</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__badge card__badge--lux">Premium</div>
+          <div class="card__img card__img--premium">
+            <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="car-svg">
+              <ellipse cx="50" cy="66" rx="14" ry="14" fill="#1a1a1a"/>
+              <ellipse cx="50" cy="66" rx="8" ry="8" fill="#555"/>
+              <ellipse cx="150" cy="66" rx="14" ry="14" fill="#1a1a1a"/>
+              <ellipse cx="150" cy="66" rx="8" ry="8" fill="#555"/>
+              <path d="M10 55 Q30 22 85 18 L125 18 Q162 18 182 42 L190 55 L190 62 L10 62 Z" fill="currentColor"/>
+              <path d="M80 20 L80 50 L130 50 L130 20 Z" fill="rgba(255,255,255,0.12)" rx="4"/>
+              <path d="M45 55 Q50 40 65 38 L85 38 L85 55 Z" fill="rgba(255,255,255,0.08)"/>
+              <rect x="10" y="55" width="180" height="10" rx="3" fill="currentColor" opacity="0.8"/>
+              <rect x="10" y="51" width="14" height="9" rx="2" fill="#FFD700" opacity="0.95"/>
+              <rect x="176" y="51" width="14" height="9" rx="2" fill="#FF4444" opacity="0.95"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <h3>BMW Seria 5</h3>
+            <p class="card__desc">Eleganță și performanță germană. Perfectă pentru întâlniri de afaceri importante.</p>
+            <ul class="card__features">
+              <li>✦ 5 locuri</li>
+              <li>✦ Automat 8+</li>
+              <li>✦ Piele & HUD</li>
+            </ul>
+            <div class="card__footer">
+              <div class="card__price"><span class="price__amount">599</span><span class="price__unit">lei/zi</span></div>
+              <a href="#rezervare" class="btn btn--sm">Rezervă</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AVANTAJE -->
+  <section class="avantaje" id="avantaje">
+    <div class="container">
+      <div class="section-header section-header--light">
+        <p class="eyebrow eyebrow--light">De ce VeloRent?</p>
+        <h2>Experiența care<br />contează cu adevărat</h2>
+      </div>
+      <div class="avantaje__grid">
+        <div class="avantaj">
+          <div class="avantaj__icon">🛡️</div>
+          <h3>Asigurare Completă</h3>
+          <p>Toate vehiculele sunt acoperite cu asigurare CASCO și RCA. Călătorești fără griji.</p>
+        </div>
+        <div class="avantaj">
+          <div class="avantaj__icon">⚡</div>
+          <h3>Preluare în 30 min</h3>
+          <p>Procesul de închiriere rapid și simplu. Fără cozi, fără birocrație inutilă.</p>
+        </div>
+        <div class="avantaj">
+          <div class="avantaj__icon">📍</div>
+          <h3>18 Locații</h3>
+          <p>Prezent în aeroporturi și centre de orașe din toată România. Acolo unde ai nevoie.</p>
+        </div>
+        <div class="avantaj">
+          <div class="avantaj__icon">🔧</div>
+          <h3>Asistență 24/7</h3>
+          <p>Echipa noastră este disponibilă non-stop pentru orice situație neprevăzută.</p>
+        </div>
+        <div class="avantaj">
+          <div class="avantaj__icon">💳</div>
+          <h3>Fără Taxe Ascunse</h3>
+          <p>Prețul afișat este prețul final. Nicio surpriză la returnarea vehiculului.</p>
+        </div>
+        <div class="avantaj">
+          <div class="avantaj__icon">🌿</div>
+          <h3>Flotă Ecologică</h3>
+          <p>30% din flota noastră este electrică sau hibridă. Contribuim la un viitor mai verde.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALE -->
+  <section class="testimoniale" id="testimoniale">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Clienții Noștri</p>
+        <h2>Ce spun ei despre noi</h2>
+      </div>
+      <div class="testimoniale__grid">
+        <blockquote class="testimonial">
+          <p>"Am închiriat un SUV pentru vacanța în munți. Totul a decurs perfect – mașina era impecabilă, iar personalul extrem de amabil."</p>
+          <footer><strong>Andrei Popescu</strong> · București</footer>
+        </blockquote>
+        <blockquote class="testimonial testimonial--featured">
+          <p>"VeloRent mi-a salvat un meeting important. În 25 de minute aveam cheile în mână. Profesionalism rar întâlnit în România."</p>
+          <footer><strong>Maria Ionescu</strong> · Cluj-Napoca</footer>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>"Tesla Model 3 a fost o revelație. Autonomia reală se ridică la înălțimea promisiunilor. Voi reveni cu siguranță!"</p>
+          <footer><strong>Radu Mihalache</strong> · Timișoara</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+<!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container contact__inner">
+      <div class="contact__info">
+        <p class="eyebrow">Contactează-ne</p>
+        <h2>Suntem aici<br />pentru tine</h2>
+        <ul class="contact__list">
+          <li><span>📞</span> <a href="tel:+40700000000">+40 700 000 000</a></li>
+          <li><span>✉️</span> <a href="mailto:rezervari@velorent.ro">rezervari@velorent.ro</a></li>
+          <li><span>📍</span> Str. Victoriei 12, București</li>
+          <li><span>🕐</span> Luni – Duminică, 07:00 – 22:00</li>
+        </ul>
+      </div>
+      <form class="contact__form" onsubmit="handleContact(event)">
+        <div class="field">
+          <label for="name">Nume Complet</label>
+          <input type="text" id="name" placeholder="Ion Popescu" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="ion@exemplu.ro" required />
+        </div>
+        <div class="field">
+          <label for="phone">Telefon</label>
+          <input type="tel" id="phone" placeholder="+40 7XX XXX XXX" />
+        </div>
+        <div class="field">
+          <label for="mesaj">Mesaj</label>
+          <textarea id="mesaj" rows="4" placeholder="Cum te putem ajuta?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Trimite Mesajul</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="nav__logo">VELO<span>RENT</span></div>
+        <p>Partenerul tău de încredere pe drumurile României.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Servicii</h4>
+        <ul>
+          <li><a href="#">Închirieri Scurte</a></li>
+          <li><a href="#">Închirieri Lungi</a></li>
+          <li><a href="#">Transfer Aeroport</a></li>
+          <li><a href="#">Corporate</a></li>
+        </ul>
+      </div>
+      <div class="footer__links">
+        <h4>Companie</h4>
+        <ul>
+          <li><a href="#">Despre Noi</a></li>
+          <li><a href="#">Cariere</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Termeni & Condiții</a></li>
+        </ul>
+      </div>
+      <div class="footer__links">
+        <h4>Locații</h4>
+        <ul>
+          <li><a href="#">București</a></li>
+          <li><a href="#">Cluj-Napoca</a></li>
+          <li><a href="#">Timișoara</a></li>
+          <li><a href="#">Toate locațiile →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 VeloRent SRL · Toate drepturile rezervate · CUI: RO12345678</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function handleRezervare(e) {
+      e.preventDefault();
+      showToast('🎉 Căutăm disponibilitate... Vei fi contactat în curând!');
+    }
+    function handleContact(e) {
+      e.preventDefault();
+      showToast('✅ Mesajul a fost trimis! Te vom contacta în maxim 2 ore.');
+      e.target.reset();
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('toast--show');
+      setTimeout(() => t.classList.remove('toast--show'), 4000);
+    }
+
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) el.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.card, .avantaj, .testimonial').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Set min date for reservation
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('data-start').min = today;
+    document.getElementById('data-end').min = today;
+    document.getElementById('data-start').addEventListener('change', function() {
+      document.getElementById('data-end').min = this.value;
+    });
+  </script>
+</body>
+</html>
